@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, Copy } from 'lucide-react';
 import { fmtPct, fmtNum } from '../utils/formatters';
+import { BACKEND_URL } from '../constants';
 
 export default function GrantsTab({
   grantsList,
@@ -235,7 +236,7 @@ export default function GrantsTab({
           <div className="media-container">
             {grantDetails.media.map((item, idx) => {
               const labelBg = item.recordType === 'image' ? 'var(--primary)' : 'var(--color-behind)';
-              const imageSrc = `http://localhost:3000/${item.relativePath}`;
+              const imageSrc = `${BACKEND_URL}/${item.relativePath}`;
               const isHighlighted = highlightedMediaId === item.recordId;
               
               return (
